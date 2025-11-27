@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Campo Siemens - Boletín (Versión Definitiva)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" type="text/css" href="./css/estilos.css">
+</head>
+
+<body>
+
+  <!-- ---------- Crear alumnos de relleno ---------- -->
+  <script>
+    agregarAlumno('Pedro', 'Picapiedra', 28386846, '1111');
+    agregarAlumno('Juan', 'Perez', 30303030, '2222');
+    agregarAlumno('Laura', 'Gomez', 40404040, '3333');
+  </script>
+
+  <div class="container">
+
+    <!-- ---------- Topbar / Cabecera ---------- -->
+    <div class="topbar" style="justify-content:center; text-align:center; gap:20px; flex-direction:column;">
+      <div class="brand" style="align-items:center; flex-direction:column; text-align:center; gap:10px;">
+        <img src="./img/Logo.png" alt="Logo" class="logo" style="margin:auto;">
+        <div>
+          <h1 style="text-align:center; width:100%;">Bienvenido a nuestro sitio web </h1>
+        </div>
+      </div>
+
+      <!-- Botones de acciones principales -->
+      <div class="actions" aria-hidden="false">
+        <button onclick="abrirVentana('registroAlumno')">Alumno: Registrarse</button>
+        <button onclick="abrirVentana('loginAlumno')">Alumno: Iniciar Sesión</button>
+        <button onclick="abrirVentana('loginProfesor')">Profesor: Iniciar Sesión</button>
+      </div>
+    </div>
+
+    <!-- ---------- Fondo modal ---------- -->
+    <div id="fondo" onclick="cerrarTodas()"
+         style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70"></div>
+
+    <!-- ---------- Botón de información fijo ---------- -->
+    <button id="btnInfo" onclick="abrirVentana('ventanaInfo')">
+      <img src="./img/i.png" alt="info" style="width:22px;height:22px;">
+    </button>
+
+    <!-- ---------- Ventana de Información ---------- -->
+    <div id="ventanaInfo" class="ventana small">
+      <span class="close" onclick="cerrarTodas()">X</span>
+      <h2>Información</h2>
+      <p>Versión: 1.1</p>
+      <p>Última actualización: 20/11 3:18 p.m.</p>
+      <p>Gracias a todos por ver nuestra página web!!</p>
+      <button class="boton-volver" onclick="cerrarTodas()">Cerrar</button>
+    </div>
+
+    <!-- ---------- Registro Alumno ---------- -->
+    <div id="registroAlumno" class="ventana small" role="dialog" aria-modal="true">
+      <span class="close" onclick="cerrarTodas()">X</span>
+      <h2>Registro Alumno</h2>
+      <div id="msgRegistro" class="msg" style="display:none"></div>
+      <label>Nombre</label><input id="nombreAlumno" placeholder="Nombre">
+      <label>Apellido</label><input id="apellidoAlumno" placeholder="Apellido">
+      <label>DNI</label><input id="dniRegistro" placeholder="DNI">
+      <label>Contraseña</label><input id="passRegistro" type="password" placeholder="Contraseña">
+      <button class="boton-guardar" onclick="registrarAlumno()">Registrarse</button>
+      <button class="boton-volver" onclick="cerrarTodas()">Volver</button>
+    </div>
+
+    <!-- ---------- Login Alumno ---------- -->
+    <div id="loginAlumno" class="ventana small" role="dialog" aria-modal="true">
+      <span class="close" onclick="cerrarTodas()">X</span>
+      <h2>Login Alumno</h2>
+      <div id="msgLoginAlumno" class="msg" style="display:none"></div>
+      <label>DNI</label><input id="dniAlumno" placeholder="DNI">
+      <label>Contraseña</label><input id="passAlumno" type="password" placeholder="Contraseña">
+      <button class="boton-guardar" onclick="iniciarSesion('alumno')">Ingresar</button>
+      <button class="boton-volver" onclick="cerrarTodas()">Volver</button>
+    </div>
+
+    <!-- ---------- Login Profesor ---------- -->
+    <div id="loginProfesor" class="ventana small" role="dialog" aria-modal="true">
+      <span class="close" onclick="cerrarTodas()">X</span>
+      <h2>Login Profesor</h2>
+      <label>Legajo</label><input id="legajoProfesor" placeholder="Legajo">
+      <label>Contraseña</label><input id="passProfesor" type="password" placeholder="Contraseña">
+      <button class="boton-guardar" onclick="iniciarSesion('profesor')">Ingresar</button>
+      <button class="boton-volver" onclick="volverMenu()">Volver</button>
+    </div>
+
+    <!-- ---------- Menú Principal ---------- -->
+    <div id="menuPrincipal" class="ventana" role="dialog" aria-modal="true">
+      <span class="close" onclick="cerrarTodas()">X</span>
+      <h2>Menú Principal</h2>
+
+      <div style="display:flex;flex-direction:column;gap:18px;flex-wrap:nowrap">
+        <div style="min-width:260px">
+          <h3>Acciones</h3>
+          
+          <!-- Perfil Alumno pequeño -->
+          <div style="flex:1;min-width:240px;display:none;">
+            <h3>Perfil</h3>
+            <p id="nombrePerfil">Nombre: -</p>
+            <p id="dniPerfil">DNI: -</p>
+          </div>
+
+          <!-- Botones de alumno -->
+          <div class="actions" id="botonesAlumno" style="display:none">
+            <button onclick="abrirVentana('perfilAlumno')">Ver Perfil</button>
+            <button onclick="abrirVentana('notasAlumno')">Ver Notas</button>
+            <button onclick="abrirVentana('cursosAlumno')">Ver Cursos</button>
+          </div>
+
+          <!-- Botones de profesor -->
+          <div class="actions" id="botonesProfesor" style="display:none">
+            <button onclick="verListaAlumnos()">Lista de Alumnos</button>
+            <button onclick="abrirVentana('calificarAlumno')">Calificar Alumno</button>
+            <button onclick="abrirVentana('perfilProfesor')">Ver Perfil Docente</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="boton-volver" onclick="cerrarTodas()">Cerrar</button>
+    </div>
+
+    <!-- ---------- Perfil Alumno ---------- -->
+    <div id="perfilAlumno" class="ventana small">
+      <h2>Perfil del Alumno</h2>
+      <p id="nombrePerfilTexto"></p>
+      <p id="dniPerfilTexto"></p>
+      <button class="boton-volver" onclick="volverMenu()">Volver al menú</button>
+    </div>
+
+    <!-- ---------- Notas Alumno / Boletín ---------- -->
+    <div id="notasAlumno" class="ventana" onmouseenter="cambiarTrimestreInternal(this)">
+      <div class="notas-header">
+        <div class="notas-left">
+          <h2 style="margin:0">Boletín</h2>
+          <div style="font-size:13px;color:#333;margin-left:8px">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="tools">
+            <button onclick="imprimirBoletin()">Imprimir todo</button>
+          </div>
+        </div>
+      </div>
+      <div id="notasAlumnoContent"></div>
+      <button class="boton-volver" onclick="volverMenu()">Volver</button>
+    </div>
+
+    <!-- ---------- Cursos Alumno ---------- -->
+    <div id="cursosAlumno" class="ventana small">
+      <span class="close" onclick="cerrarTodas()">X</span>
+      <h2>Cursos Asignados</h2>
+      <ul>
+        <li>Matemáticas- Profesor/a:Natalia Grimaldi</li>
+        <li>Lengua- Profesor/a:Patricia Reyes</li>
+        <li>Historia- Profesor/a:Javier</li>
+      </ul>
+      <button class="boton-volver" onclick="volverMenu()">Volver</button>
+    </div>
+
+    <!-- ---------- Perfil Profesor ---------- -->
+    <div id="perfilProfesor" class="ventana small">
+      <span class="close" onclick="cerrarTodas()">X</span>
+      <h2>Perfil Docente</h2>
+      <p id="nombreProfesorPerfil"></p>
+      <p id="legajoProfesorPerfil"></p>
+      <p id="materiaProfesorPerfil"></p>
+      <button class="boton-volver" onclick="volverMenu()">Volver</button>
+    </div>
+
+    <!-- ---------- Lista de alumnos ---------- -->
+    <div id="listaAlumnos" class="ventana">
+      <span class="close" onclick="cerrarTodas()">X</span>
+      <h2>Lista de Alumnos</h2>
+      <ul id="listaAlumnosUL"></ul>
+      <button class="boton-volver" onclick="volverMenu()">Volver</button>
+    </div>
+
+    <!-- ---------- Calificar Alumno ---------- -->
+    <div id="calificarAlumno" class="ventana">
+      <span class="close" onclick="cerrarTodas()">X</span>
+      <h2>Calificar Alumno</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label>Trimestre</label>
+          <select id="selectTrimestreCalificar">
+          <option value="0">Primer trimestre</option>
+          <option value="1">Segundo trimestre</option>
+          <option value="2">Tercer trimerstre</option>
+          </select>
+        </div>
+        <div>
+          <label>Alumno</label>
+          <select id="selectAlumnoCalificar"></select>
+        </div>
+        <div>
+          <label>Materia</label>
+          <select id="selectMateriaCalificar"></select>
+        </div>
+        <div>
+          <label>Nota Nº (1..10)</label>
+          <select id="selectIndice">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+            <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+        <div style="grid-column:1/-1">
+          <label>Observaciones</label>
+          <textarea id="comentarioCalificar" placeholder="Comentario del profesor"></textarea>
+        </div>
+      </div>
+      <button class="boton-guardar" onclick="guardarCalificacion()">Guardar Calificación</button>
+      <button class="boton-volver" onclick="volverMenu()">Volver</button>
+    </div>
+
+    <!-- ---------- Detalle Nota ---------- -->
+    <div id="detalleNota" class="ventana small">
+      <span class="close" onclick="cerrarTodas()">X</span>
+      <h2>Detalle de la Nota</h2>
+      <p><strong>Materia:</strong> <span id="detalleMateria"></span></p>
+      <p><strong>Profesor:</strong> <span id="detalleProfesor"></span></p>
+      <p><strong>Calificación:</strong> <span id="detalleValor"></span></p>
+      <p><strong>Comentario:</strong> <span id="detalleComentario"></span></p>
+      <button class="boton-volver" onclick="volverMenu()">Volver</button>
+    </div>
+
+  </div>
+
+  <!-- ---------- Scripts ---------- -->
+  <script src="./scripts/codigo.js"></script>
+
+</body>
+</html>

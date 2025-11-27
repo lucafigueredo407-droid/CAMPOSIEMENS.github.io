@@ -1,0 +1,315 @@
+/* ==========================
+   VARIABLES Y BASE
+========================== */
+
+:root {
+  --verde: #1b5e25;
+  --verde-hover: #2ea24a;
+  --fondo: #257d3b;
+  --blanco: #ffffff;
+  --gris-claro: #eee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fondo);
+  margin: 0;
+  padding: 20px;
+  color: white;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+img.logo {
+  width: 180px;
+  display: block;
+  margin: 6px 0 14px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+/* ==========================
+   TOPBAR
+========================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar small {
+  color: #e6f6e8;
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+/* ==========================
+   BOTONES
+========================== */
+.actions {
+  width: 700px;
+}
+
+.actions button {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: var(--verde);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s;
+}
+
+.actions button:hover {
+  background: var(--verde-hover);
+  transform: translateY(-2px);
+}
+
+.boton-volver,
+.boton-guardar {
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  background: var(--verde);
+  color: white;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.boton-volver:hover,
+.boton-guardar:hover {
+  background: var(--verde-hover);
+}
+
+/* ==========================
+   MODALES / VENTANAS
+========================== */
+.ventana {
+  display: none;
+  position: fixed;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  max-width: 96%;
+  background: #fff;
+  color: #111;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  z-index: 80;
+  max-height: 84vh;
+  overflow: auto;
+  border: 3px solid var(--blanco);
+}
+
+.ventana.small {
+  width: 440px;
+}
+
+.ventana .close {
+  float: right;
+  color: var(--verde);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* ==========================
+   BOLETÍN / TABLAS
+========================== */
+table.boletin {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  color: #111;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+table.boletin th,
+table.boletin td {
+  border: 1px solid #cfcfcf;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+table.boletin th {
+  background: var(--gris-claro);
+  font-weight: 700;
+}
+
+.nota-click {
+  cursor: pointer;
+}
+
+.nota-click:hover {
+  background: #f4fff4;
+}
+
+/* ==========================
+   SELECTOR TRIMESTRES
+========================== */
+.notas-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.notas-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ==========================
+   SCROLLBAR PERSONALIZADO
+========================== */
+.ventana::-webkit-scrollbar {
+  width: 10px;
+}
+
+.ventana::-webkit-scrollbar-thumb {
+  background: var(--verde);
+  border-radius: 8px;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+@media(max-width: 860px) {
+  .actions {
+    width: 100%;
+  }
+
+  .ventana {
+    width: 95%;
+  }
+
+  table.boletin th,
+  table.boletin td {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================
+   LISTAS
+========================== */
+ul#listaAlumnosUL {
+  padding-left: 18px;
+}
+
+/* ==========================
+   MENSAJES
+========================== */
+.msg {
+  background: #f6f9f6;
+  border: 1px solid #dfeedd;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  color: #0b3b12;
+}
+
+/* ==========================
+   EXPORT / HERRAMIENTAS
+========================== */
+.tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tools button {
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+/* ==========================
+   BOTÓN DE INFORMACIÓN FLOTANTE
+========================== */
+#btnInfo {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  background: var(--blanco);
+  border: 2px solid var(--verde);
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+#btnInfo:hover {
+  background: #f0f8ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+#btnInfo img {
+  width: 24px;
+  height: 24px;
+}
+
+.nota-click {
+  cursor: pointer;
+  pointer-events: auto !important;
+}
